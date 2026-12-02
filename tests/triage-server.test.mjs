@@ -329,6 +329,31 @@ describe('writes need the triage page', () => {
   });
 });
 
+describe('POST /api/paths', () => {
+  const real = (...parts) => fs.realpathSync(file(...parts));
+
+  test('gives the full path of a published clip and of an inbox clip', async () => {
+    const res = await send('POST', '/api/paths', { audio: ['clips/grunt.mp3', `clips/${enc('0602_0029_(？？？？？).mp3')}`] });
+    assert.equal(res.status, 200);
+    const { paths } = await res.json();
+    assert.deepEqual(paths.map((p) => p && fs.realpathSync(p)), [real('src', 'clips', 'grunt.mp3'), real('inbox', 'clips', '0602_0029_(？？？？？).mp3')]);
+  });
+
+  test('gives null for a missing file or a path outside clips/', async () => {
+    const res = await send('POST', '/api/paths', { audio: ['clips/gone.mp3', 'clips/../data/clips.json', '../scripts/triage.mjs', 42] });
+    assert.equal(res.status, 200);
+    assert.deepEqual((await res.json()).paths, [null, null, null, null]);
+  });
+
+  test('refuses a body without a list', async () => {
+    assert.equal((await send('POST', '/api/paths', { audio: 'clips/grunt.mp3' })).status, 400);
+  });
+
+  test('is refused from another website, so it cannot read where the project is', async () => {
+    assert.equal((await send('POST', '/api/paths', { audio: ['clips/grunt.mp3'] }, { from: 'https://example.com' })).status, 403);
+  });
+});
+
 describe('PUT /api/upload', () => {
   const name = 'new％clip.mp3';
   const bytes = audio();
