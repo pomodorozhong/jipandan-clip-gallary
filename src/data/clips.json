@@ -5,7 +5,7 @@
       "label": "Use case",
       "order": [
         "受傷",
-        "贏啦",
+        "贏啦/獎勵",
         "角色待機",
         "Tutorial",
         "UI feedback"
@@ -35,7 +35,7 @@
       "audio": "clips/clip_0151_(笑).mp3",
       "recording": "clip",
       "source-game": "REPO",
-      "use-case": "贏啦",
+      "use-case": "贏啦/獎勵",
       "batch": "2026-11-21"
     },
     {
@@ -51,7 +51,7 @@
       "audio": "clips/clip_0449_(笑).mp3",
       "recording": "clip",
       "source-game": "REPO",
-      "use-case": "贏啦",
+      "use-case": "贏啦/獎勵",
       "batch": "2026-11-21"
     },
     {
@@ -67,7 +67,7 @@
       "audio": "clips/clip_0666_(笑).mp3",
       "recording": "clip",
       "source-game": "REPO",
-      "use-case": "贏啦",
+      "use-case": "贏啦/獎勵",
       "batch": "2026-11-21"
     },
     {
@@ -135,7 +135,7 @@
       "audio": "clips/0511_0370_(笑).mp3",
       "recording": "0511",
       "source-game": "REPO",
-      "use-case": "贏啦",
+      "use-case": "贏啦/獎勵",
       "batch": "2026-11-21"
     },
     {
@@ -227,7 +227,7 @@
       "audio": "clips/0511_2545_(哼哼哼)😏.mp3",
       "recording": "0511",
       "source-game": "REPO",
-      "use-case": "贏啦",
+      "use-case": "贏啦/獎勵",
       "batch": "2026-11-21"
     },
     {
@@ -321,7 +321,7 @@
       "audio": "clips/0526_0918_(勒勒勒🎵).mp3",
       "recording": "0526",
       "source-game": "Far Far West",
-      "use-case": "贏啦",
+      "use-case": "贏啦/獎勵",
       "batch": "2026-11-21"
     },
     {
@@ -441,7 +441,7 @@
       "audio": "clips/0602_0121_(笑).mp3",
       "recording": "0602",
       "source-game": "MHWilds",
-      "use-case": "贏啦",
+      "use-case": "贏啦/獎勵",
       "batch": "2026-11-21"
     },
     {
@@ -547,7 +547,7 @@
       "source-game": "MHWilds",
       "use-case": [
         "角色待機",
-        "贏啦"
+        "贏啦/獎勵"
       ],
       "batch": "2026-11-21"
     },
@@ -599,7 +599,7 @@
       "audio": "clips/raw2-1_0199_(笑).mp3",
       "recording": "raw2-1",
       "source-game": "MHRise",
-      "use-case": "贏啦",
+      "use-case": "贏啦/獎勵",
       "batch": "2026-11-21"
     },
     {
