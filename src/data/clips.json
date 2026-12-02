@@ -5,7 +5,7 @@
       "label": "Use case",
       "order": [
         "受傷",
-        "贏啦",
+        "贏啦/獎勵",
         "角色待機",
         "Tutorial",
         "UI feedback"
@@ -24,6 +24,7 @@
       "label": "Batch",
       "defaultSort": true,
       "order": [
+        "2026-12-02",
         "2026-11-21"
       ]
     }
@@ -34,7 +35,7 @@
       "audio": "clips/clip_0151_(笑).mp3",
       "recording": "clip",
       "source-game": "REPO",
-      "use-case": "贏啦",
+      "use-case": "贏啦/獎勵",
       "batch": "2026-11-21"
     },
     {
@@ -50,7 +51,7 @@
       "audio": "clips/clip_0449_(笑).mp3",
       "recording": "clip",
       "source-game": "REPO",
-      "use-case": "贏啦",
+      "use-case": "贏啦/獎勵",
       "batch": "2026-11-21"
     },
     {
@@ -66,7 +67,7 @@
       "audio": "clips/clip_0666_(笑).mp3",
       "recording": "clip",
       "source-game": "REPO",
-      "use-case": "贏啦",
+      "use-case": "贏啦/獎勵",
       "batch": "2026-11-21"
     },
     {
@@ -134,7 +135,7 @@
       "audio": "clips/0511_0370_(笑).mp3",
       "recording": "0511",
       "source-game": "REPO",
-      "use-case": "贏啦",
+      "use-case": "贏啦/獎勵",
       "batch": "2026-11-21"
     },
     {
@@ -226,7 +227,7 @@
       "audio": "clips/0511_2545_(哼哼哼)😏.mp3",
       "recording": "0511",
       "source-game": "REPO",
-      "use-case": "贏啦",
+      "use-case": "贏啦/獎勵",
       "batch": "2026-11-21"
     },
     {
@@ -320,7 +321,7 @@
       "audio": "clips/0526_0918_(勒勒勒🎵).mp3",
       "recording": "0526",
       "source-game": "Far Far West",
-      "use-case": "贏啦",
+      "use-case": "贏啦/獎勵",
       "batch": "2026-11-21"
     },
     {
@@ -440,7 +441,7 @@
       "audio": "clips/0602_0121_(笑).mp3",
       "recording": "0602",
       "source-game": "MHWilds",
-      "use-case": "贏啦",
+      "use-case": "贏啦/獎勵",
       "batch": "2026-11-21"
     },
     {
@@ -546,7 +547,7 @@
       "source-game": "MHWilds",
       "use-case": [
         "角色待機",
-        "贏啦"
+        "贏啦/獎勵"
       ],
       "batch": "2026-11-21"
     },
@@ -598,7 +599,7 @@
       "audio": "clips/raw2-1_0199_(笑).mp3",
       "recording": "raw2-1",
       "source-game": "MHRise",
-      "use-case": "贏啦",
+      "use-case": "贏啦/獎勵",
       "batch": "2026-11-21"
     },
     {
@@ -867,6 +868,1459 @@
       "source-game": "Elden Ring",
       "use-case": "教學/對話",
       "batch": "2026-11-21"
+    },
+    {
+      "title": "太多怪了吧",
+      "audio": "clips/0526_0004_太多怪了吧.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "失敗",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "走啊去哪",
+      "audio": "clips/0526_0005_走啊去哪.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": [
+        "角色待機",
+        "教學/對話"
+      ],
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "我們直衝任務目標吧",
+      "audio": "clips/0526_0006_我們直衝任務目標吧.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "教學/對話",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "看這樣子走路多快啊",
+      "audio": "clips/0526_0007_看這樣子走路多快啊.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "教學/對話",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "什麼意思",
+      "audio": "clips/0526_0012_什麼意思.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": [
+        "教學/對話",
+        "受傷",
+        "失敗"
+      ],
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "什麼意思!",
+      "audio": "clips/0526_0013_什麼意思!.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": [
+        "受傷",
+        "失敗"
+      ],
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "還是有點太難了",
+      "audio": "clips/0526_0015_還是有點太難了.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "失敗",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "還是有點太難了",
+      "audio": "clips/0526_0016_還是有點太難了.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "失敗",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "重來重來重來 不算不算不算",
+      "audio": "clips/0526_0017_重來重來重來 不算不算不算.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "失敗",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "還是有點太難了啦",
+      "audio": "clips/0526_0019_還是有點太難了啦.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "失敗",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "你忍一下啦 海闊天空",
+      "audio": "clips/0526_0023_你忍一下啦 海闊天空.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "失敗",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "要不要開這個",
+      "audio": "clips/0526_0026_要不要開這個.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "贏啦/獎勵",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "要不要開這個 要不要開這個",
+      "audio": "clips/0526_0027_要不要開這個 要不要開這個.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "贏啦/獎勵",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "那你倒是進來呀",
+      "audio": "clips/0526_0030_那你倒是進來呀.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": [
+        "教學/對話",
+        "超冷門情境"
+      ],
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "救一下救一下",
+      "audio": "clips/0526_0033_救一下救一下.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "失敗",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "不夠真誠",
+      "audio": "clips/0526_0099_不夠真誠.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "教學/對話",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "等一下有人在打我",
+      "audio": "clips/0526_0100_等一下有人在打我.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "受傷",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "我還沒準備好",
+      "audio": "clips/0526_0101_我還沒準備好.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "角色待機",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "交給我",
+      "audio": "clips/0526_0121_交給我.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": [
+        "攻擊",
+        "教學/對話"
+      ],
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "又活下來了",
+      "audio": "clips/0526_0125_又活下來了.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "贏啦/獎勵",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "你也活下來了",
+      "audio": "clips/0526_0126_你也活下來了.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": [
+        "教學/對話",
+        "贏啦/獎勵"
+      ],
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "開Party喔",
+      "audio": "clips/0526_0140_開Party喔.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "贏啦/獎勵",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "這裡要幹嘛",
+      "audio": "clips/0526_0146_這裡要幹嘛.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": [
+        "教學/對話",
+        "角色待機"
+      ],
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "好你來",
+      "audio": "clips/0526_0147_好你來.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "教學/對話",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "不是你後面有怪",
+      "audio": "clips/0526_0148_不是你後面有怪.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "教學/對話",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "後面就有怪呀",
+      "audio": "clips/0526_0176_後面就有怪呀.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "失敗",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "欸有卡牌欸",
+      "audio": "clips/0526_0180_欸有卡牌欸.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "贏啦/獎勵",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "好狠喔",
+      "audio": "clips/0526_0182_好狠喔.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "超冷門情境",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "你看這個 綠綠",
+      "audio": "clips/0526_0185_你看這個 綠綠.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "贏啦/獎勵",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "你站這麼近喔",
+      "audio": "clips/0526_0188_你站這麼近喔.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": [
+        "教學/對話",
+        "超冷門情境"
+      ],
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "這鳥好煩",
+      "audio": "clips/0526_0190_這鳥好煩.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": [
+        "教學/對話",
+        "受傷"
+      ],
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "來了來了",
+      "audio": "clips/0526_0200_來了來了.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "教學/對話",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "完蛋 大怪",
+      "audio": "clips/0526_0203_完蛋 大怪.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "教學/對話",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "金卡耶",
+      "audio": "clips/0526_0219_金卡耶.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": [
+        "教學/對話",
+        "贏啦/獎勵"
+      ],
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "就是這一張",
+      "audio": "clips/0526_0220_就是這一張.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "贏啦/獎勵",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "這張廢卡",
+      "audio": "clips/0526_0223_這張廢卡.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "贏啦/獎勵",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "漂亮",
+      "audio": "clips/0526_0234_漂亮.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "贏啦/獎勵",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "打王喔",
+      "audio": "clips/0526_0244_打王喔.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "教學/對話",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "漂亮",
+      "audio": "clips/0526_0248_漂亮.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "贏啦/獎勵",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "還沒",
+      "audio": "clips/0526_0252_還沒.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "教學/對話",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "來呀",
+      "audio": "clips/0526_0254_來呀.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "攻擊",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "好我要酸了",
+      "audio": "clips/0526_0256_好我要酸了.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": [
+        "受傷",
+        "失敗"
+      ],
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "打不到",
+      "audio": "clips/0526_0258_打不到.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "角色待機",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "幹嘛",
+      "audio": "clips/0526_0262_幹嘛.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "受傷",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "你看我",
+      "audio": "clips/0526_0270_你看我.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "贏啦/獎勵",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "太累了",
+      "audio": "clips/0526_0273_太累了.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "受傷",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "你這個也不錯耶",
+      "audio": "clips/0526_0276_你這個也不錯耶.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "教學/對話",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "好 我看你殺了多少",
+      "audio": "clips/0526_0277_好 我看你殺了多少.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "超冷門情境",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "瘋了喔一直按",
+      "audio": "clips/0526_0282_瘋了喔一直按.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "受傷",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "又更猛了",
+      "audio": "clips/0526_0283_又更猛了.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "贏啦/獎勵",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "可惡",
+      "audio": "clips/0526_0291_可惡.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "失敗",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "我想抽卡",
+      "audio": "clips/0526_0294_我想抽卡.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "贏啦/獎勵",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "哪有",
+      "audio": "clips/0526_0301_哪有.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "教學/對話",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "霸凌現場",
+      "audio": "clips/0526_0309_霸凌現場.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "受傷",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "呵呵呵",
+      "audio": "clips/0526_0316_呵呵呵.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "奇怪音效",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "不是你不能耽誤人家的感情啊",
+      "audio": "clips/0526_0317_不是你不能耽誤人家的感情啊.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": [
+        "教學/對話",
+        "超冷門情境"
+      ],
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "不要 我要跟著你走",
+      "audio": "clips/0526_0328_不要 我要跟著你走.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "教學/對話",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "我一直被你的仙人掌扁啦",
+      "audio": "clips/0526_0331_我一直被你的仙人掌扁啦.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": [
+        "受傷",
+        "失敗"
+      ],
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "可惡",
+      "audio": "clips/0526_0332_可惡.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "失敗",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "剛剛誰在打我",
+      "audio": "clips/0526_0333_剛剛誰在打我.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "受傷",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "你好好按好不好",
+      "audio": "clips/0526_0358-2_你好好按好不好.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "失敗",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "可惡又是這個",
+      "audio": "clips/0526_0373_可惡又是這個.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "失敗",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "唉_喔好難喔",
+      "audio": "clips/0526_0407_唉_喔好難喔.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "失敗",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "來吧",
+      "audio": "clips/0526_0415_來吧.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "攻擊",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "齒輪",
+      "audio": "clips/0526_0416_齒輪.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "超冷門情境",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "重獲新生了耶",
+      "audio": "clips/0526_0418_重獲新生了耶.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "受傷",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "終於結束了",
+      "audio": "clips/0526_0436_終於結束了.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "失敗",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "我感覺我都沒打到怪",
+      "audio": "clips/0526_0437_我感覺我都沒打到怪.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "失敗",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "誰在打我啊",
+      "audio": "clips/0526_0448_誰在打我啊.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "受傷",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "什麼東西",
+      "audio": "clips/0526_0452_什麼東西.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": [
+        "失敗",
+        "教學/對話",
+        "受傷"
+      ],
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "蜜蜂_",
+      "audio": "clips/0526_0458_蜜蜂_.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "超冷門情境",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "你不要亂說好不好",
+      "audio": "clips/0526_0468_你不要亂說好不好.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "教學/對話",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "我拿到這個卡好強喔",
+      "audio": "clips/0526_0480_我拿到這個卡好強喔.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "贏啦/獎勵",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "需要支援",
+      "audio": "clips/0526_0490_需要支援.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "失敗",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "來囉要拉囉",
+      "audio": "clips/0526_0493_來囉要拉囉.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "攻擊",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "可惡我還沒好啊",
+      "audio": "clips/0526_0505_可惡我還沒好啊.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "失敗",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "可惡!",
+      "audio": "clips/0526_0505-2_可惡!.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "失敗",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "救一下救救一下",
+      "audio": "clips/0526_0510_救一下救救一下.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "失敗",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "簡單啦",
+      "audio": "clips/0526_0532_簡單啦.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": [
+        "贏啦/獎勵",
+        "教學/對話"
+      ],
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "好想要這一張喔",
+      "audio": "clips/0526_0565_好想要這一張喔.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "贏啦/獎勵",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "還很久耶",
+      "audio": "clips/0526_0583-3_還很久耶.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "教學/對話",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "哪有",
+      "audio": "clips/0526_0587_哪有.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "教學/對話",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "好吧",
+      "audio": "clips/0526_0593_好吧.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "失敗",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "我不要",
+      "audio": "clips/0526_0610_我不要.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "失敗",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "我害怕",
+      "audio": "clips/0526_0611_我害怕.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": [
+        "受傷",
+        "教學/對話"
+      ],
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "可是可是可是可是",
+      "audio": "clips/0526_0646_可是可是可是可是.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "教學/對話",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "喔很強",
+      "audio": "clips/0526_0648_喔很強.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "失敗",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "啊好喝",
+      "audio": "clips/0526_0665_啊好喝.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "教學/對話",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "蛤怪也太少了吧什麼情況",
+      "audio": "clips/0526_0681_蛤怪也太少了吧什麼情況.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "角色待機",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "蛤怪也太少了吧",
+      "audio": "clips/0526_0681-2_蛤怪也太少了吧.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "角色待機",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "什麼情況",
+      "audio": "clips/0526_0682_什麼情況.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": [
+        "失敗",
+        "教學/對話"
+      ],
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "為什麼怪這麼少",
+      "audio": "clips/0526_0684_為什麼怪這麼少.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "角色待機",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "出事出事出事阿伯",
+      "audio": "clips/0526_0696_出事出事出事阿伯.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "失敗",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "猛牛",
+      "audio": "clips/0526_0709_猛牛.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": [
+        "攻擊",
+        "超冷門情境"
+      ],
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "什麼東西",
+      "audio": "clips/0526_0717_什麼東西.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "教學/對話",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "菇菇會回血欸",
+      "audio": "clips/0526_0725_菇菇會回血欸.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "超冷門情境",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "救命",
+      "audio": "clips/0526_0731_救命.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "受傷",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "好選擇,我剛剛也是這麼想的",
+      "audio": "clips/0526_0733_好選擇,我剛剛也是這麼想的.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "教學/對話",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "安全了",
+      "audio": "clips/0526_0735_安全了.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "贏啦/獎勵",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "欸這是啥啊",
+      "audio": "clips/0526_0739_欸這是啥啊.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "贏啦/獎勵",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "我其實都在瞎走",
+      "audio": "clips/0526_0742_我其實都在瞎走.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": [
+        "角色待機",
+        "失敗",
+        "超冷門情境",
+        "教學/對話"
+      ],
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "被自己炸死了啦",
+      "audio": "clips/0526_0748_被自己炸死了啦.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "失敗",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "超燙超燙超燙",
+      "audio": "clips/0526_0749_超燙超燙超燙.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "受傷",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "血還回得蠻快的",
+      "audio": "clips/0526_0751_血還回得蠻快的.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "教學/對話",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "安啦",
+      "audio": "clips/0526_0767_安啦.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": [
+        "贏啦/獎勵",
+        "角色待機",
+        "教學/對話"
+      ],
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "欸怎麼可能啊 救一下",
+      "audio": "clips/0526_0773_欸怎麼可能啊 救一下.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "失敗",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "啊⤴️",
+      "audio": "clips/0526_0794_啊⤴️.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": [
+        "受傷",
+        "奇怪音效"
+      ],
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "人馬怪",
+      "audio": "clips/0526_0795_人馬怪.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": [
+        "超冷門情境",
+        "教學/對話"
+      ],
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "不如去踩那個風暴",
+      "audio": "clips/0526_0810_不如去踩那個風暴.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": [
+        "超冷門情境",
+        "教學/對話"
+      ],
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "哇升了11等",
+      "audio": "clips/0526_0811_哇升了11等.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "超冷門情境",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "蛤 紫色的只有這一張喔",
+      "audio": "clips/0526_0824_蛤 紫色的只有這一張喔.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "贏啦/獎勵",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "這個人也太醜了吧",
+      "audio": "clips/0526_0831_這個人也太醜了吧.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": [
+        "教學/對話",
+        "攻擊"
+      ],
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "美術0分",
+      "audio": "clips/0526_0832_美術0分.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": [
+        "教學/對話",
+        "超冷門情境"
+      ],
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "他好醜",
+      "audio": "clips/0526_0852_他好醜.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": [
+        "教學/對話",
+        "角色待機"
+      ],
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "喔~好好",
+      "audio": "clips/0526_0866_喔~好好.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "教學/對話",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "你要打什麼",
+      "audio": "clips/0526_0874-2_你要打什麼.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "超冷門情境",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "走吧",
+      "audio": "clips/0526_0874-3_走吧.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "角色待機",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "任務目標",
+      "audio": "clips/0526_0880_任務目標.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "教學/對話",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "專殺大怪",
+      "audio": "clips/0526_0881_專殺大怪.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "攻擊",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "欸你看",
+      "audio": "clips/0526_0882_欸你看.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": [
+        "教學/對話",
+        "超冷門情境"
+      ],
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "出卡了",
+      "audio": "clips/0526_0883_出卡了.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "贏啦/獎勵",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "我不要",
+      "audio": "clips/0526_0885_我不要.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "失敗",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "吼呦被抓死了",
+      "audio": "clips/0526_0892_吼呦被抓死了.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "失敗",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "快氣死我了",
+      "audio": "clips/0526_0893_快氣死我了.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "失敗",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "哭啊",
+      "audio": "clips/0526_0910_哭啊.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": [
+        "失敗",
+        "受傷"
+      ],
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "救救我",
+      "audio": "clips/0526_0911_救救我.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "失敗",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "吼我被你炸死了",
+      "audio": "clips/0526_0913_吼我被你炸死了.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "失敗",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "吼呦😡",
+      "audio": "clips/0526_0914_吼呦😡.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "受傷",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "哪有錢啦",
+      "audio": "clips/0526_0934_哪有錢啦.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "教學/對話",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "可惡被蛇咬死了氣死我了",
+      "audio": "clips/0526_0940_可惡被蛇咬死了氣死我了.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "失敗",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "結果被咬死了",
+      "audio": "clips/0526_0942_結果被咬死了.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "失敗",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "嘿嘿嘿",
+      "audio": "clips/0526_0943_嘿嘿嘿.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "贏啦/獎勵",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "卡咧",
+      "audio": "clips/0526_0944_卡咧.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "贏啦/獎勵",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "噢白色",
+      "audio": "clips/0526_0949_噢白色.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "贏啦/獎勵",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "重來",
+      "audio": "clips/0526_0965_重來.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "失敗",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "發動引擎",
+      "audio": "clips/0526_0966_發動引擎.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": [
+        "超冷門情境",
+        "奇怪音效"
+      ],
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "氣死我了",
+      "audio": "clips/0526_0968_氣死我了.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "失敗",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "誰又在打我",
+      "audio": "clips/0526_0971_誰又在打我.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "受傷",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "這裡這裡這裡",
+      "audio": "clips/0526_0990_這裡這裡這裡.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "教學/對話",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "猛牛坦克",
+      "audio": "clips/0526_1015_猛牛坦克.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "攻擊",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "出大事了",
+      "audio": "clips/0526_1017_出大事了.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "失敗",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "這裡是什麼地方啊怎麼那麼多資源",
+      "audio": "clips/0526_1027_這裡是什麼地方啊怎麼那麼多資源.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": [
+        "角色待機",
+        "教學/對話"
+      ],
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "誰在偷打我",
+      "audio": "clips/0526_1039_誰在偷打我.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "受傷",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "什麼提前引爆",
+      "audio": "clips/0526_1043_什麼提前引爆.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "教學/對話",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "有人在偷打我",
+      "audio": "clips/0526_1046_有人在偷打我.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "受傷",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "走吧",
+      "audio": "clips/0526_1051_走吧.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": [
+        "角色待機",
+        "教學/對話"
+      ],
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "路在哪",
+      "audio": "clips/0526_1052_路在哪.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": [
+        "教學/對話",
+        "角色待機"
+      ],
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "馬好脆弱啊",
+      "audio": "clips/0526_1053_馬好脆弱啊.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": [
+        "超冷門情境",
+        "教學/對話",
+        "受傷"
+      ],
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "全部都過來吧",
+      "audio": "clips/0526_1054_全部都過來吧.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "角色待機",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "好像清光了耶",
+      "audio": "clips/0526_1067_好像清光了耶.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": [
+        "教學/對話",
+        "贏啦/獎勵"
+      ],
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "你怎麼知道",
+      "audio": "clips/0526_1085_你怎麼知道.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "超冷門情境",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "嘿嘿嘿",
+      "audio": "clips/0526_1086_嘿嘿嘿.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "贏啦/獎勵",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "耶!轉生!",
+      "audio": "clips/0526_1087_耶!轉生!.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "超冷門情境",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "喔!你是說哪一個_",
+      "audio": "clips/0526_1093_喔!你是說哪一個_.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "教學/對話",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "但我覺得我選了最廢的這個",
+      "audio": "clips/0526_1104_但我覺得我選了最廢的這個.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": [
+        "超冷門情境",
+        "教學/對話"
+      ],
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "哈哈哈哈",
+      "audio": "clips/0526_1109_哈哈哈哈.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "奇怪音效",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "哈↗️哈↗️哈↗️",
+      "audio": "clips/0526_1112_哈↗️哈↗️哈↗️.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "失敗",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "正是我喜歡的那個感覺",
+      "audio": "clips/0526_1113_正是我喜歡的那個感覺.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": [
+        "教學/對話",
+        "贏啦/獎勵"
+      ],
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "這張卡是我的卡",
+      "audio": "clips/0526_1114_這張卡是我的卡.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "贏啦/獎勵",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "有耶",
+      "audio": "clips/0526_1116_有耶.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": [
+        "教學/對話",
+        "贏啦/獎勵"
+      ],
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "我覺得這是我喜歡的卡耶",
+      "audio": "clips/0526_1117_我覺得這是我喜歡的卡耶.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "贏啦/獎勵",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "可惡又差一發可惡",
+      "audio": "clips/0526_1133_可惡又差一發可惡.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "失敗",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "再一抽就好",
+      "audio": "clips/0526_1136_再一抽就好.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "贏啦/獎勵",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "沒中我想要黃色的呀",
+      "audio": "clips/0526_1139_沒中我想要黃色的呀.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "贏啦/獎勵",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "再抽一張好了",
+      "audio": "clips/0526_1144_再抽一張好了.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "贏啦/獎勵",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "可惡",
+      "audio": "clips/0526_1145_可惡.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "失敗",
+      "batch": "2026-12-02"
+    },
+    {
+      "title": "哼關掉",
+      "audio": "clips/0526_1146_哼關掉.mp3",
+      "recording": "0526",
+      "source-game": "Far Far West",
+      "use-case": "失敗",
+      "batch": "2026-12-02"
     }
   ]
 }
