@@ -22,7 +22,9 @@ Then open http://localhost:8765. `npm run check` catches syntax errors in the sc
 npm test
 ```
 
-[tests/triage-server.test.mjs](../tests/triage-server.test.mjs) checks the local triage server (`scripts/triage.mjs`) with Node's built-in test runner. Each run builds a throwaway project in a temporary folder (a git repository with a local bare repository as its remote, a few published clips and a few inbox clips), starts the real server there, and talks to it over HTTP, so it never touches your checkout or GitHub. It covers renaming `?`, `#` and `%` file names on start, the state the page loads, static files and the gallery, audio and byte ranges, refused paths, the check that only the triage page may write, uploads that must not overwrite a different file, inbox saves, and Publish (moving audio, removing dropped clips, committing only `src/` and pushing). It needs Node.js and git, nothing else.
+[tests/triage-server.test.mjs](../tests/triage-server.test.mjs) checks the local triage server (`scripts/triage.mjs`) with Node's built-in test runner. Each run builds a throwaway project in a temporary folder (a git repository with a local bare repository as its remote, a few published clips and a few inbox clips), starts the real server there, and talks to it over HTTP, so it never touches your checkout or GitHub. It covers renaming `?`, `#` and `%` file names on start, the state the page loads, static files and the gallery, audio and byte ranges, refused paths, the check that only the triage page may write, the full paths `/api/paths` gives for Copy paths, uploads that must not overwrite a different file, inbox saves, and Publish (moving audio, removing dropped clips, committing only `src/` and pushing). It needs Node.js and git, nothing else.
+
+[tests/picking.test.mjs](../tests/picking.test.mjs) checks [src/assets/picking.mjs](../src/assets/picking.mjs): how plain, ⌘/Ctrl- and Shift-clicks change the selection, and what Copy paths copies.
 
 The page itself (layout, playback in the browser, keyboard) has no automated tests yet.
 

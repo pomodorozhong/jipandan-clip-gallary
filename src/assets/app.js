@@ -47,8 +47,12 @@
   let clips = [];  // [{ id, title, audio, ...dimension fields }]
   let state = { cols: '', colour: '', sort: 'title', q: '', filters: {} }; // filters: { key: { not, values } }
   const FC = window.FilterChips; // src/assets/filter-chips.mjs, loaded by the page before this script
+  const P = window.picking;      // src/assets/picking.mjs: selecting several clips, and what Copy paths copies
   let filterBar = null;
-  let selectedId = null;   // the gallery's selected clip, shown in the clip bar
+  // The selected clips, by `audio` (see picking.mjs), and the last chip clicked. In the gallery one
+  // selected clip shows in the clip bar; on either page several show in the selection bar.
+  let picked = new Set();
+  let anchor = null;
   let linkedName = '';     // a clip named in the page address (#clip=<name>), selected once the board is drawn
 
   // Stars live in this browser's storage only, so each teammate keeps their own. Storage can be blocked
@@ -301,9 +305,15 @@
       btn.append(star);
     }
     btn.title = dims.map((d) => fieldText(d, clip)).join('\n') + (GALLERY ? '\n' + clipName(clip) : '');
-    btn.addEventListener('click', () => {
+    // Shift-click would also select the page's text between two chips.
+    btn.addEventListener('mousedown', (e) => { if (e.shiftKey) e.preventDefault(); });
+    btn.addEventListener('click', (e) => {
+      const target = { key: clip.audio, col: btn.closest('.column')?.dataset.value ?? null };
+      const column = [...(btn.closest('.chips')?.querySelectorAll('.chip') || [])].map((el) => el.dataset.audio);
+      const next = P.nextPick({ picked, anchor }, target, { toggle: e.metaKey || e.ctrlKey, range: e.shiftKey }, column);
+      setPicked(next.picked, next.anchor);
+      if (!next.play) return; // adding to or taking from a selection never plays, nor moves the triage page's clip
       toggle(clip);
-      if (GALLERY) select(clip.id);
       if (hooks.onChipClick) hooks.onChipClick(clip, btn);
     });
     paintChip(btn);
@@ -321,7 +331,20 @@
     btn.setAttribute('aria-label', t(broken.has(id) ? 'chip.missing' : 'chip.play', { title: clip.title }));
     btn.querySelector('.dot').innerHTML = playing ? ICON_STOP : ICON_PLAY;
     btn.style.setProperty('--progress', playing ? progressPercent() : '0%');
-    if (GALLERY) btn.classList.toggle('selected', id === selectedId);
+    if (GALLERY) btn.classList.toggle('selected', picked.size === 1 && picked.has(clip.audio));
+    // One of several selected clips: a ring and a tick.
+    const inMany = picked.size > 1 && picked.has(clip.audio);
+    btn.classList.toggle('picked', inMany);
+    const tick = btn.querySelector('.tick');
+    if (inMany && !tick) {
+      const mark = document.createElement('span');
+      mark.className = 'tick';
+      mark.setAttribute('aria-hidden', 'true');
+      mark.textContent = '✓';
+      btn.append(mark);
+    } else if (!inMany && tick) {
+      tick.remove();
+    }
   }
 
   function repaintChips() {
@@ -375,21 +398,39 @@
   function update() {
     writeHash();
     render();
-    renderClipBar();
+    renderBars();
   }
 
-  // ---------- the clip bar (gallery only): the selected clip's name, Star, Copy name, Copy link ----------
+  // ---------- the selection ----------
+
+  // The selected clips that are still in the list, in list order.
+  const pickedClips = () => clips.filter((c) => picked.has(c.audio));
+  // The one selected clip, or null when none or several are selected.
+  const single = () => { const list = pickedClips(); return list.length === 1 ? list[0] : null; };
+
+  function setPicked(next, at = anchor) {
+    picked = next;
+    anchor = at;
+    repaintChips();
+    renderBars();
+  }
 
   function select(id) {
-    selectedId = id;
-    repaintChips();
-    renderClipBar();
+    const clip = id === null ? null : clips[id];
+    setPicked(clip ? new Set([clip.audio]) : new Set(), clip ? { key: clip.audio, col: null } : null);
   }
+
+  function renderBars() {
+    renderClipBar();
+    renderPickBar();
+  }
+
+  // ---------- the clip bar (gallery only): the selected clip's name, Star, Copy name, Copy link, Copy path ----------
 
   function renderClipBar() {
     const bar = $('clipbar');
     if (!bar) return;
-    const clip = selectedId === null ? null : clips[selectedId];
+    const clip = single();
     bar.hidden = !clip;
     if (!clip) return;
     $('clipbar-title').textContent = clip.title;
@@ -402,7 +443,7 @@
   }
 
   function toggleStar() {
-    const name = clipName(clips[selectedId]);
+    const name = clipName(single());
     if (stars.has(name)) stars.delete(name); else stars.add(name);
     saveStars();
     update(); // the star mark, the "★ Starred" filter and its counts all change
@@ -416,6 +457,7 @@
 
   let toastTimer = 0;
   function toast(text) {
+    if (hooks.toast) return hooks.toast(text); // the triage page shows messages its own way
     const el = $('toast');
     el.textContent = text;
     el.hidden = false;
@@ -423,14 +465,25 @@
     toastTimer = setTimeout(() => { el.hidden = true; }, 1800);
   }
 
-  async function copy(text, done) {
+  // Copy text, or a promise of it (Safari only allows a clipboard write started by the click itself, so
+  // text that needs a request first is handed over as a promise). `done` is the message key, and
+  // `vars` its values. With no clipboard access (an http page, or permission refused), the text is put
+  // in `fallback` and selected, so it can be copied by hand.
+  async function copy(text, done, fallback, vars) {
     try {
-      await navigator.clipboard.writeText(text);
-      toast(t(done));
+      if (typeof text !== 'string' && window.ClipboardItem && navigator.clipboard.write) {
+        const blob = Promise.resolve(text).then((s) => new Blob([s], { type: 'text/plain' }));
+        await navigator.clipboard.write([new ClipboardItem({ 'text/plain': blob })]);
+      } else {
+        await navigator.clipboard.writeText(await text);
+      }
+      if (fallback.id === 'pickbar-text') fallback.hidden = true;
+      toast(t(done, vars));
     } catch {
-      // No clipboard access (an http page, or permission refused): select the name so it can be copied by hand.
+      fallback.textContent = await text;
+      fallback.hidden = false;
       const range = document.createRange();
-      range.selectNodeContents($('clipbar-name'));
+      range.selectNodeContents(fallback);
       getSelection().removeAllRanges();
       getSelection().addRange(range);
       toast(t('copy.byHand'));
@@ -440,9 +493,86 @@
   function wireClipBar() {
     if (!$('clipbar')) return;
     $('clipbar-star').addEventListener('click', toggleStar);
-    $('clipbar-copy').addEventListener('click', () => copy(clipName(clips[selectedId]), 'copied.name'));
-    $('clipbar-link').addEventListener('click', () => copy(clipLink(clips[selectedId]), 'copied.link'));
+    $('clipbar-copy').addEventListener('click', () => copy(clipName(single()), 'copied.name', $('clipbar-name')));
+    $('clipbar-link').addEventListener('click', () => copy(clipLink(single()), 'copied.link', $('clipbar-name')));
+    $('clipbar-path').addEventListener('click', () => copy(pathsOf([single()]), 'copied.path', $('clipbar-name')));
     $('clipbar-close').addEventListener('click', () => select(null));
+  }
+
+  // ---------- the selection bar: several selected clips (and on the triage page, one), and Copy paths ----------
+
+  // Whether this page can get full paths on this computer: only from the triage server (npm run triage,
+  // which also serves the gallery at /gallery/). Asked once; a plain static server or GitHub Pages
+  // can't, and then Copy paths copies web links.
+  let localAnswer = null; // a promise of true or false, once asked
+  let canLocal = false;    // its answer, once known
+  function hasLocalPaths() {
+    if (!localAnswer) {
+      localAnswer = !P.isLocalHost(location.hostname) ? Promise.resolve(false)
+        : askPaths([]).then((paths) => Array.isArray(paths), () => false);
+      localAnswer.then((yes) => { canLocal = yes; renderPickBar(); });
+    }
+    return localAnswer;
+  }
+
+  async function askPaths(audio) {
+    const res = await fetch('/api/paths', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ audio }) });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return (await res.json()).paths;
+  }
+
+  // The text Copy paths copies for these clips: full paths when the server can give them, else links.
+  async function pathsOf(list) {
+    const urls = list.map((c) => new URL(c.audio, location.href).href);
+    if (!(await hasLocalPaths())) return P.pathsText(urls);
+    try { return P.pathsText(urls, await askPaths(list.map((c) => c.audio))); } catch { return P.pathsText(urls); }
+  }
+
+  const NAMES_SHOWN = 6; // titles shown in the bar before "+N more"
+
+  function renderPickBar() {
+    const bar = $('pickbar');
+    if (!bar) return;
+    const list = pickedClips();
+    // The gallery shows one selected clip in its clip bar; the triage page has no clip bar.
+    bar.hidden = list.length < (GALLERY ? 2 : 1);
+    if (bar.hidden) { $('pickbar-text').hidden = true; return; }
+    const n = list.length;
+    $('pickbar-title').textContent = n === 1 ? list[0].title : t('pickbar.count', { n });
+    $('pickbar-title').lang = n === 1 ? 'zh-Hant' : '';
+    hasLocalPaths();
+    $('pickbar-meta').textContent = t(canLocal ? 'pickbar.local' : 'pickbar.web', { n });
+    const names = $('pickbar-names');
+    names.hidden = n < 2;
+    names.replaceChildren(...list.slice(0, NAMES_SHOWN).map((c) => {
+      const span = document.createElement('span');
+      span.lang = 'zh-Hant';
+      span.textContent = c.title;
+      return span;
+    }));
+    if (n > NAMES_SHOWN) {
+      const more = document.createElement('span');
+      more.className = 'more';
+      more.textContent = t('pickbar.more', { n: n - NAMES_SHOWN });
+      names.append(more);
+    }
+    $('pickbar-copy').textContent = t('pickbar.copy', { n });
+  }
+
+  function wirePickBar() {
+    if (!$('pickbar')) return;
+    $('pickbar-copy').addEventListener('click', () => {
+      const list = pickedClips();
+      copy(pathsOf(list), 'copied.paths', $('pickbar-text'), { n: list.length });
+    });
+    $('pickbar-close').addEventListener('click', () => select(null));
+    // Esc clears the selection (the triage page also clears its selected clip on Esc).
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !picked.size || e.isComposing) return;
+      if (e.target.closest && e.target.closest('input, select, textarea, dialog, [contenteditable]')) return;
+      if (document.querySelector('dialog[open]')) return;
+      select(null);
+    });
   }
 
   // A clip named in the address (#clip=<name>): select it and bring it into view. Browsers don't let a
@@ -529,6 +659,7 @@
     $('search').addEventListener('input', (e) => { state.q = e.target.value.trim(); update(); filterBar.refresh(); });
     window.addEventListener('hashchange', () => { readHash(); buildControls(); render(); openLinkedClip(); });
     wireClipBar();
+    wirePickBar();
     if ($('lang-switch')) I.mountSwitch($('lang-switch'));
     // A new language redraws in place: the view, the selection and playback stay. The filter bar is built
     // again with the new words (an open menu closes).
@@ -582,6 +713,12 @@
     state: () => ({ ...state }),
     playingAudio: () => (playingId === null ? null : clips[playingId] && clips[playingId].audio),
     toggle: (audio) => { const clip = clips.find((c) => c.audio === audio); if (clip) toggle(clip); },
+    // The triage page's selected clip moved (arrow keys, N, Esc): select only it, or nothing.
+    pickOnly(audio) {
+      if (!audio) { if (picked.size) setPicked(new Set(), null); return; }
+      if (picked.size === 1 && picked.has(audio)) return;
+      setPicked(new Set([audio]), { key: audio, col: null });
+    },
     update(data) {
       const playing = this.playingAudio();
       setData(data);

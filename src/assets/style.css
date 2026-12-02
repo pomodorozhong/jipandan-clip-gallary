@@ -306,6 +306,50 @@ body {
 .clipbar button[aria-pressed="true"] { background: #ffd24a; color: #3a2f00; }
 .clipbar .clipbar-close { width: 34px; padding: 0; }
 
+/* Several selected clips: a ring and a tick on each chip, and the selection bar with their titles */
+.chip.picked { border-color: var(--link); box-shadow: 0 0 0 3px rgba(59, 63, 184, .18); background: color-mix(in srgb, var(--link) 7%, var(--surface)); }
+.chip.picked.playing { border-color: var(--accent); }
+.chip .tick {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-left: -2px;
+  border-radius: 999px;
+  background: var(--link);
+  color: #fff;
+  font: 700 10px/16px Inter, system-ui, sans-serif;
+  text-align: center;
+}
+.pickbar-names { display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 260px; min-width: 0; }
+.pickbar-names[hidden] { display: none; }
+.pickbar-names span {
+  max-width: 180px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .1);
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pickbar-names .more { background: none; color: #b9bbdc; }
+.clipbar button.primary { background: #fff; color: var(--ink); }
+.clipbar button.primary:hover { background: #e6e7f7; }
+/* Shown only when the clipboard can't be used, so the paths can be copied by hand. */
+.pickbar-text {
+  flex-basis: 100%;
+  margin: 0;
+  padding: 8px 10px;
+  max-height: 120px;
+  overflow: auto;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .08);
+  font: 500 11.5px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace;
+  white-space: pre;
+  user-select: all;
+}
+.pickbar-text[hidden] { display: none; }
+
 .toast {
   position: fixed;
   left: 50%;

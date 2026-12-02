@@ -12,8 +12,10 @@
   <script type="module">
     import * as i18n from './assets/i18n.mjs';
     import * as FilterChips from './assets/filter-chips.mjs';
+    import * as picking from './assets/picking.mjs';
     window.i18n = i18n;
     window.FilterChips = FilterChips;
+    window.picking = picking;
   </script>
   <script src="assets/app.js" defer></script>
 </head>
@@ -57,8 +59,23 @@
         <button type="button" id="clipbar-star" aria-pressed="false" data-i18n-attr="title:clipbar.starTitle"></button>
         <button type="button" id="clipbar-copy" data-i18n="clipbar.copyName"></button>
         <button type="button" id="clipbar-link" data-i18n="clipbar.copyLink"></button>
+        <button type="button" id="clipbar-path" data-i18n="clipbar.copyPath"></button>
         <button type="button" class="clipbar-close" id="clipbar-close" data-i18n-attr="aria-label:clipbar.close">✕</button>
       </div>
+    </section>
+
+    <!-- Several selected clips (⌘/Ctrl-click, Shift-click): their titles and Copy paths. Filled in by assets/app.js. -->
+    <section class="clipbar pickbar" id="pickbar" data-i18n-attr="aria-label:pickbar.label" hidden>
+      <div class="clipbar-text">
+        <div class="clipbar-title" id="pickbar-title"></div>
+        <div class="clipbar-meta" id="pickbar-meta"></div>
+      </div>
+      <div class="pickbar-names" id="pickbar-names"></div>
+      <div class="clipbar-actions">
+        <button type="button" class="primary" id="pickbar-copy"></button>
+        <button type="button" class="clipbar-close" id="pickbar-close" data-i18n-attr="aria-label:pickbar.clear;title:pickbar.clear">✕</button>
+      </div>
+      <pre class="pickbar-text" id="pickbar-text" hidden></pre>
     </section>
   </div>
   <div class="toast" id="toast" role="status" hidden></div>

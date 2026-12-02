@@ -331,7 +331,12 @@
     return keyed;
   }
 
+  let syncedSelected; // the selected clip the board's selection was last set to
   function renderSide() {
+    // When the selected clip moves (a click, the arrow keys, N, Drop, Esc), the board selects only it.
+    // ⌘/Ctrl- and Shift-clicks add to the board's selection without moving it, so tagging keys still
+    // act on this one clip.
+    if (selected !== syncedSelected) { syncedSelected = selected; board().pickOnly(selected); }
     renderTagPanel();
     renderActions();
   }
@@ -1052,6 +1057,9 @@
   }
 
   // app.js redraws the board when the language changes; the sidebar and an open import list follow.
+  // Messages from the board (Copy paths), shown like this page's own.
+  window.clipBoardHooks.toast = (text) => toast(text);
+
   window.clipBoardHooks.onLangChange = () => {
     refresh(false);
     if (found.length) renderFound();

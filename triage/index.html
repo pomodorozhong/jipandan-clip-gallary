@@ -15,7 +15,9 @@
     import { MESSAGES } from '/triage/messages.mjs';
     import * as naming from '/triage/naming.mjs';
     import * as keys from '/triage/keys.mjs';
+    import * as picking from '/assets/picking.mjs';
     i18n.add(MESSAGES);
+    window.picking = picking;
     window.i18n = i18n;
     window.clipNaming = naming;
     window.clipKeys = keys;
@@ -90,6 +92,19 @@
       <main class="board-scroll">
         <div class="board" id="board"></div>
       </main>
+      <!-- Several selected clips (⌘/Ctrl-click, Shift-click): their titles and Copy paths. Filled in by assets/app.js. -->
+      <section class="clipbar pickbar" id="pickbar" data-i18n-attr="aria-label:pickbar.label" hidden>
+        <div class="clipbar-text">
+          <div class="clipbar-title" id="pickbar-title"></div>
+          <div class="clipbar-meta" id="pickbar-meta"></div>
+        </div>
+        <div class="pickbar-names" id="pickbar-names"></div>
+        <div class="clipbar-actions">
+          <button type="button" class="primary" id="pickbar-copy"></button>
+          <button type="button" class="clipbar-close" id="pickbar-close" data-i18n-attr="aria-label:pickbar.clear;title:pickbar.clear">✕</button>
+        </div>
+        <pre class="pickbar-text" id="pickbar-text" hidden></pre>
+      </section>
     </div>
   </div>
 

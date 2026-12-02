@@ -150,6 +150,21 @@ function audioFile(base, audio) {
   return file;
 }
 
+// Where clips are on this computer, for "Copy paths": each `audio` value as a full file path, or null
+// for one that is missing or not a path under clips/. Published audio first, then the inbox, the same
+// order GET /clips/ serves them in.
+function localPaths(list) {
+  if (!Array.isArray(list)) throw new Refused('audio must be a list');
+  return list.map((audio) => {
+    for (const base of [SITE, INBOX]) {
+      let file;
+      try { file = audioFile(base, audio); } catch { return null; }
+      if (isFile(file)) return file;
+    }
+    return null;
+  });
+}
+
 const isLocal = (audio) => typeof audio === 'string' && audio.startsWith('clips/');
 
 function git(args, { check = true, timeout } = {}) {
@@ -474,7 +489,7 @@ async function handleWrite(req, res, url) {
     }
     return sendJson(res, 200, { ok: true });
   }
-  if (req.method === 'POST' && (url.pathname === '/api/inbox' || url.pathname === '/api/publish')) {
+  if (req.method === 'POST' && ['/api/inbox', '/api/publish', '/api/paths'].includes(url.pathname)) {
     let payload;
     try {
       payload = JSON.parse((await readBody(req)).toString('utf8') || '{}');
@@ -482,6 +497,7 @@ async function handleWrite(req, res, url) {
       if (err instanceof Refused) throw err;
       return sendJson(res, 400, { error: 'request body is not JSON' });
     }
+    if (url.pathname === '/api/paths') return sendJson(res, 200, { paths: localPaths(payload.audio) });
     if (url.pathname === '/api/inbox') {
       const clips = (payload.clips || []).map(cleanClip);
       for (const c of clips) audioFile(INBOX, c.audio); // validates the path
