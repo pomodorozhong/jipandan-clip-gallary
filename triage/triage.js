@@ -853,6 +853,7 @@
   async function doImport() {
     const picked = found.filter((f) => f.checked && !f.done);
     if (!picked.length) return;
+    stopped = '';
     const btn = $('do-import');
     btn.disabled = true;
     const added = [];
@@ -867,8 +868,11 @@
         server.hashes = { ...server.hashes, [f.audio]: f.hash };
       }
     } catch (err) {
-      toast(t('import.stopped', { n: added.length, error: err.message }), true);
+      stopped = err.message;
+      toast(t('import.stopped', { n: added.length, error: stopped }), true);
     }
+    // What happened to every listed file, kept for the games step: the list itself is cleared below.
+    report = window.clipImport.importReport(found, added, isDropped); // triage/import-report.mjs
     if (added.length) await saveInbox();
     $('import').close();
     resetImport();
@@ -877,9 +881,18 @@
     if (added.length) openGames(added);
   }
 
+  // The import's outcome, at the top of the games step, so skipped and renamed files are noticed.
+  function showReport() {
+    const parts = report.map(([key, n]) => t(key, { n }));
+    if (stopped) parts.push(t('import.stopped', { n: report[0][1], error: stopped }));
+    $('games-report').textContent = parts.join(' · ');
+  }
+
   // ---------- step 2: a game per source folder ----------
 
   let gameRows = []; // [{ folder, clips, select }]
+  let report = [];   // the last import's [message key, count] pairs, from importReport()
+  let stopped = '';  // why the last import stopped early, or ''
 
   function gameOptions(select, placeholder) {
     const keep = select.value;
@@ -917,7 +930,8 @@
     });
     gameOptions($('games-all'), '—');
     $('games-all').value = '';
-    $('games-intro').textContent = t('games.intro', { n: clips.length });
+    showReport();
+    $('games-intro').textContent = t('games.intro');
     $('games-list').replaceChildren(...gameRows.map((r) => r.row));
     gamesLeft();
     $('import-games').showModal();
@@ -1063,7 +1077,7 @@
   window.clipBoardHooks.onLangChange = () => {
     refresh(false);
     if (found.length) renderFound();
-    if (gameRows.length) gamesLeft();
+    if (gameRows.length) { gamesLeft(); showReport(); $('games-intro').textContent = t('games.intro'); }
   };
 
   // Runs once app.js has drawn the board for the first time.

@@ -112,6 +112,7 @@ dialog.sheet::backdrop { background: rgba(29, 31, 58, .35); }
 .linkish { padding: 0; border: 0; background: none; color: var(--link); font: 600 13px Inter, sans-serif; cursor: pointer; }
 .steps { margin: -6px 0 0; color: var(--muted); font-size: 12px; font-weight: 600; }
 .steps b { color: var(--link); }
+.report { margin: 0; font-size: 14px; font-weight: 600; }
 .found .group { display: block; padding: 10px 8px 4px; background: none !important; color: var(--muted); font: 600 12px ui-monospace, Menlo, monospace; overflow-wrap: anywhere; }
 .found .group:first-child { padding-top: 4px; }
 .set-all { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; color: var(--muted); font-size: 13px; }
