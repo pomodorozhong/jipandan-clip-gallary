@@ -26,6 +26,8 @@ npm test
 
 [tests/picking.test.mjs](../tests/picking.test.mjs) checks [src/assets/picking.mjs](../src/assets/picking.mjs): how plain, ⌘/Ctrl- and Shift-clicks change the selection, and what Copy paths copies.
 
+[tests/game-menus.test.mjs](../tests/game-menus.test.mjs) checks [triage/game-menus.mjs](../triage/game-menus.mjs): the game menus in the import's games step, and that switching language relabels them without losing the chosen game or a game just added.
+
 The page itself (layout, playback in the browser, keyboard) has no automated tests yet.
 
 ## Interface text

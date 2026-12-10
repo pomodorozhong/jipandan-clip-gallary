@@ -879,17 +879,21 @@
 
   // ---------- step 2: a game per source folder ----------
 
-  let gameRows = []; // [{ folder, clips, select }]
+  let gameRows = []; // [{ folder, clips, select, row, count }]
+  let gamesImported = 0; // how many clips the games step is for
+  const GM = window.clipGameMenus; // triage/game-menus.mjs
+  // The "Set every folder to" menu's placeholder is a dash, the same in both languages.
+  const gameWords = (select) => ({ pick: select === $('games-all') ? '—' : t('game.pick'), add: t('game.new') });
 
-  function gameOptions(select, placeholder) {
+  function gameOptions(select) {
     const keep = select.value;
-    select.replaceChildren(new Option(placeholder, ''), ...games().map((g) => new Option(g, g)), new Option(t('game.new'), '+'));
-    select.value = [...select.options].some((o) => o.value === keep && keep !== '+') ? keep : '';
+    select.replaceChildren(...GM.gameChoices(games(), gameWords(select)).map(([value, text]) => new Option(text, value)));
+    select.value = [...select.options].some((o) => o.value === keep && keep !== GM.NEW_GAME) ? keep : '';
   }
 
   // "+ New game…" asks for a name and adds it to every menu; returns false when cancelled.
   function pickNewGame(select) {
-    if (select.value !== '+') return true;
+    if (select.value !== GM.NEW_GAME) return true;
     const name = (prompt(t('game.newName')) || '').trim();
     if (!name) { select.value = ''; return false; }
     for (const s of [$('games-all'), ...gameRows.map((r) => r.select)]) {
@@ -907,20 +911,32 @@
     });
     gameRows = [...byFolder].map(([folder, list]) => {
       const select = document.createElement('select');
-      select.setAttribute('aria-label', t('games.for', { folder }));
-      gameOptions(select, t('game.pick'));
-      const names = list.map((c) => c.title);
-      const sample = names.slice(0, 3).join(', ') + (names.length > 3 ? ', …' : '');
-      const row = el('div', 'gf', el('div', 'name', el('code', '', folder), el('small', '', t('games.row', { n: list.length, sample }))), select);
+      gameOptions(select);
+      const count = el('small');
+      const row = el('div', 'gf', el('div', 'name', el('code', '', folder), count), select);
       select.onchange = () => { pickNewGame(select); gamesLeft(); };
-      return { folder, clips: list, select, row };
+      return { folder, clips: list, select, row, count };
     });
-    gameOptions($('games-all'), '—');
+    gamesImported = clips.length;
+    gameOptions($('games-all'));
     $('games-all').value = '';
-    $('games-intro').textContent = t('games.intro', { n: clips.length });
     $('games-list').replaceChildren(...gameRows.map((r) => r.row));
-    gamesLeft();
+    labelGames();
     $('import-games').showModal();
+  }
+
+  // The games step's own text, drawn again when the language changes. The menus keep their choices.
+  function labelGames() {
+    for (const r of gameRows) {
+      r.select.setAttribute('aria-label', t('games.for', { folder: r.folder }));
+      GM.relabelGameChoices(r.select.options, gameWords(r.select));
+      const names = r.clips.map((c) => c.title);
+      const sample = names.slice(0, 3).join(', ') + (names.length > 3 ? ', …' : '');
+      r.count.textContent = t('games.row', { n: r.clips.length, sample });
+    }
+    GM.relabelGameChoices($('games-all').options, gameWords($('games-all')));
+    $('games-intro').textContent = t('games.intro', { n: gamesImported });
+    gamesLeft();
   }
 
   function gamesLeft() {
@@ -1063,7 +1079,7 @@
   window.clipBoardHooks.onLangChange = () => {
     refresh(false);
     if (found.length) renderFound();
-    if (gameRows.length) gamesLeft();
+    if (gameRows.length) labelGames();
   };
 
   // Runs once app.js has drawn the board for the first time.
