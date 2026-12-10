@@ -684,6 +684,7 @@
   let previewing = null;
   let checking = 0;   // files hashed so far while checking, or 0 when done
   let scan = 0;       // bumps on every new folder, so a stale check stops
+  let importing = null; // { i, n } while Import copies files into inbox/, else null
 
   const nfc = (s) => s.normalize('NFC');
   const fold = (s) => s.toLowerCase(); // macOS file names ignore case
@@ -804,6 +805,11 @@
     const imported = found.filter((f) => f.dupOf).length;
     const repeats = found.filter((f) => f.sameAs).length;
     const btn = $('do-import');
+    if (importing) {
+      btn.disabled = true;
+      btn.textContent = t('import.importing', importing);
+      return;
+    }
     if (checking) {
       $('found-summary').textContent = t('import.checking', { i: checking, n: found.length });
       btn.disabled = true;
@@ -858,7 +864,8 @@
     const added = [];
     try {
       for (const [i, f] of picked.entries()) {
-        btn.textContent = t('import.importing', { i: i + 1, n: picked.length });
+        importing = { i: i + 1, n: picked.length };
+        btn.textContent = t('import.importing', importing);
         await api('PUT', `/api/upload?audio=${encodeURIComponent(f.audio)}`, f.file, true);
         const clip = { title: f.title, audio: f.audio, [FROM]: f.folder };
         if (f.recording) clip[REC] = f.recording;
@@ -869,6 +876,7 @@
     } catch (err) {
       toast(t('import.stopped', { n: added.length, error: err.message }), true);
     }
+    importing = null;
     if (added.length) await saveInbox();
     $('import').close();
     resetImport();
@@ -995,25 +1003,30 @@
   // True when Publish goes to a work branch (reviewed in a PR) rather than straight to the live branch.
   const onBranch = () => server.canPublish && server.branch !== server.liveBranch;
 
+  // The Publish dialog's text: what will be published, and where. Drawn when it opens and again when
+  // the language changes while it is open.
+  function drawPublish() {
+    const p = pending();
+    const items = [];
+    if (p.add.length) items.push(t('publish.add', { n: p.add.length }));
+    if (p.edit.length) items.push(t('publish.edit', { n: p.edit.length }));
+    if (p.dropped.length) items.push(t('publish.drop', { n: p.dropped.length }));
+    if (p.missing.length) items.push(t('publish.missing', { n: p.missing.length }));
+    $('publish-title').textContent = onBranch() ? t('publish.titleBranch', { branch: server.branch }) : t('publish.titleLive');
+    $('publish-what').replaceChildren(...I.nodes('publish.what', { branch: server.branch }),
+      t(onBranch() ? 'publish.afterBranch' : 'publish.afterLive', { live: server.liveBranch }), t('publish.untaggedStay'));
+    $('publish-list').replaceChildren(...items.map((text) => { const li = document.createElement('li'); li.textContent = text; return li; }));
+    // While publishing, the button says so (the page's data-i18n would put "Publish" back).
+    $('do-publish').textContent = t($('do-publish').disabled ? 'publish.publishing' : 'publish.confirm');
+  }
+
   function wirePublish() {
     $('remove-missing').onclick = () => {
       live().filter((c) => server.missing.includes(c.audio)).forEach((c) => removed.add(c.audio));
       if (selected && removed.has(selected)) selected = null;
       refresh();
     };
-    $('publish').onclick = () => {
-      const p = pending();
-      const items = [];
-      if (p.add.length) items.push(t('publish.add', { n: p.add.length }));
-      if (p.edit.length) items.push(t('publish.edit', { n: p.edit.length }));
-      if (p.dropped.length) items.push(t('publish.drop', { n: p.dropped.length }));
-      if (p.missing.length) items.push(t('publish.missing', { n: p.missing.length }));
-      $('publish-title').textContent = onBranch() ? t('publish.titleBranch', { branch: server.branch }) : t('publish.titleLive');
-      $('publish-what').replaceChildren(...I.nodes('publish.what', { branch: server.branch }),
-        t(onBranch() ? 'publish.afterBranch' : 'publish.afterLive', { live: server.liveBranch }), t('publish.untaggedStay'));
-      $('publish-list').replaceChildren(...items.map((t) => { const li = document.createElement('li'); li.textContent = t; return li; }));
-      $('confirm-publish').showModal();
-    };
+    $('publish').onclick = () => { drawPublish(); $('confirm-publish').showModal(); };
     $('cancel-publish').onclick = () => $('confirm-publish').close();
     $('do-publish').onclick = async () => {
       const btn = $('do-publish');
@@ -1080,6 +1093,7 @@
     refresh(false);
     if (found.length) renderFound();
     if (gameRows.length) labelGames();
+    if ($('confirm-publish').open) drawPublish();
   };
 
   // Runs once app.js has drawn the board for the first time.
